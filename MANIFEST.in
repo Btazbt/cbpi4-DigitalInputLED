@@ -1,0 +1,11 @@
+include README.md
+include LICENSE
+include CHANGELOG.md
+include SECURITY.md
+include pyproject.toml
+include setup.py
+recursive-include cbpi4_DigitalInputLED *.py *.yaml
+recursive-include tests *.py
+global-exclude *.py[cod]
+global-exclude __pycache__
+global-exclude .DS_Store
