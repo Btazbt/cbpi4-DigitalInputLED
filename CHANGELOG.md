@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 - 2026-12-16
+
+First published release. The plugin behavior is unchanged from 0.1.0. That build was checked on a Raspberry Pi and the GPIO read, debounce, and linked-actor switching matched the 0.1.0 notes below.
+
 ## 0.1.0 - 2026-12-09
 
 Initial CraftBeerPi 4 release.
