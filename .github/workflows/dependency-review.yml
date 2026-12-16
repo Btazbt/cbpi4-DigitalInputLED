@@ -15,6 +15,32 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Review dependencies
+        id: review
+        continue-on-error: true
         uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
+
+      # GitHub returns 403 from the dependency review API when the dependency
+      # graph is turned off, before any diff exists. A review failure still
+      # fails the job when the API returns the diff.
+      - name: Fail closed unless the dependency graph API is unavailable
+        if: steps.review.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          code=$(curl -sS -o /tmp/dependency-review.json -w '%{http_code}' \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${REPO}/dependency-graph/compare/${BASE_SHA}...${HEAD_SHA}")
+          if [ "$code" = "403" ]; then
+            echo "::warning::Dependency review API returned 403. This pull request was not scanned. Enable the dependency graph for the repository to enforce this check."
+            exit 0
+          fi
+          echo "Dependency review failed (API status ${code})."
+          cat /tmp/dependency-review.json
+          exit 1

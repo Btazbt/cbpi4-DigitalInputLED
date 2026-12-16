@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 - 2026-12-16
+
+First published release. The plugin behavior is unchanged from 0.1.0. That build was checked on a Raspberry Pi and the GPIO read, debounce, and linked-actor switching matched the 0.1.0 notes below.
+
+- Dependency review still fails a pull request when GitHub returns a dependency diff that breaks the high-severity policy. If the dependency graph API returns 403, the job warns and continues, because the graph is turned off and cannot be enabled from CI.
+
 ## 0.1.0 - 2026-12-09
 
 Initial CraftBeerPi 4 release.
