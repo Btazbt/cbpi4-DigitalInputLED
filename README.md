@@ -123,7 +123,24 @@ On a laptop the import is skipped. Unit tests inject a fake GPIO object. Importi
 
 ## Installation
 
-Install into the same environment that runs CraftBeerPi. On a current Bookworm or Trixie install that is the pipx environment:
+Install into the same environment that runs CraftBeerPi. On a current Bookworm or Trixie install that is the pipx environment.
+
+PyPI is updated when a GitHub release is published. Until that first release, use the GitHub commands below.
+
+From PyPI:
+
+```bash
+pip install cbpi4-DigitalInputLED
+```
+
+CraftBeerPi installed with pipx:
+
+```bash
+pipx inject cbpi4 cbpi4-DigitalInputLED
+sudo systemctl restart craftbeerpi
+```
+
+From this GitHub repository:
 
 ```bash
 pipx runpip cbpi4 install "git+https://github.com/Btazbt/cbpi4-DigitalInputLED.git"
@@ -131,6 +148,12 @@ sudo systemctl restart craftbeerpi
 ```
 
 If cbpi runs in a virtualenv you activated yourself, install there instead:
+
+```bash
+python -m pip install cbpi4-DigitalInputLED
+```
+
+Or from GitHub, until the first PyPI release:
 
 ```bash
 python -m pip install "git+https://github.com/Btazbt/cbpi4-DigitalInputLED.git"
@@ -148,7 +171,7 @@ The list should include `cbpi4-DigitalInputLED`.
 
 `cbpi add` appears in older CraftBeerPi 4 documentation. The current cbpi4 CLI (4.6 / 4.7) has no `cbpi add` command: an installed package whose import name starts with `cbpi` is loaded on the next server start. If your older install still provides `cbpi add`, run `cbpi add cbpi4-DigitalInputLED` after the pip install and then restart.
 
-Upgrade later with the same pip command. Remove with `pipx runpip cbpi4 uninstall cbpi4-DigitalInputLED` (or `python -m pip uninstall cbpi4-DigitalInputLED` in a virtualenv) and restart.
+Upgrade later with the same command. A pipx injection updates with `pipx inject cbpi4 cbpi4-DigitalInputLED --force`. Remove with `pipx uninject cbpi4 cbpi4-DigitalInputLED`, `pipx runpip cbpi4 uninstall cbpi4-DigitalInputLED`, or `python -m pip uninstall cbpi4-DigitalInputLED` in a virtualenv, and restart.
 
 ## Configuration
 
