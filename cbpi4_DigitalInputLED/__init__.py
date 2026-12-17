@@ -4,7 +4,7 @@ CraftBeerPi discovers this plugin because the import package name starts with
 ``cbpi``. On startup it imports the package and calls :func:`setup`.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 
 def setup(cbpi):

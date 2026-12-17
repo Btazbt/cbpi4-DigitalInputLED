@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 - 2026-12-17
+
+- Publish to PyPI with GitHub Actions Trusted Publishing.
+- Document `pip install` and `pipx inject cbpi4` next to the GitHub install commands.
+- Plugin behavior is unchanged.
+
 ## 0.2.0 - 2026-12-16
 
 First published release. The plugin behavior is unchanged from 0.1.0. That build was checked on a Raspberry Pi and the GPIO read, debounce, and linked-actor switching matched the 0.1.0 notes below.
